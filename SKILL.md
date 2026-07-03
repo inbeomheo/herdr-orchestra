@@ -59,6 +59,8 @@ herdr 공식 문서와 **다른 부분**이 있다. 아래는 실측으로 확�
 | **긴 응답 스크롤아웃** | grok 40줄 응답 중 상단 8줄이 뷰포트 밖으로 밀림. **`recent`·`recent-unwrapped` 둘 다 복구 실패(빈 결과)** | 뷰포트 초과분은 **어떤 소스로도 회수 불가**. 응답을 뷰포트 이내(전체화면 workspace 기준 **~30줄**)로 유지하거나 헤드리스 `-p` 사용 |
 
 > **핵심**: 이 빌드에서 `herdr wait ...` 계열은 불안정하다. 완료 감지는 **`pane get`의 `agent_status` 폴링** + **`pane read --source visible`** 로 한다. (다른 herdr 빌드에서 `wait`가 동작한다면 그것도 병용 가능하지만, 이 환경에서는 폴링을 신뢰한다.)
+>
+> **업스트림 보고됨 (2026-07-03)**: `wait` 실패 → [ogulcancelik/herdr#963](https://github.com/ogulcancelik/herdr/issues/963), `recent` 소스 빈 결과 → [ogulcancelik/herdr#962](https://github.com/ogulcancelik/herdr/issues/962). 두 이슈가 닫히면 해당 우회는 재검증 후 제거 가능.
 
 ---
 

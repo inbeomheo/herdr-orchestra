@@ -9,8 +9,8 @@ Multi-agent orchestration skill for [herdr](https://github.com/ogulcancelik/herd
 - **Conductor architecture** — one Claude Code pane controls everything; workers need zero setup
 - **Orchestration patterns** — parallel query, debate, pipeline, divide-and-conquer, cross-verify, state machine
 - **Field-tested Windows preview notes (2026-07-03, build `0.7.1-preview.2026-06-30`)** — measured behavior that differs from the docs:
-  - `herdr wait output` / `wait agent-status` fail on this build → poll `pane get` instead
-  - `pane read --source recent`/`recent-unwrapped` return empty → always use `--source visible`
+  - `herdr wait output` / `wait agent-status` fail on this build → poll `pane get` instead (reported upstream: [herdr#963](https://github.com/ogulcancelik/herdr/issues/963))
+  - `pane read --source recent`/`recent-unwrapped` return empty → always use `--source visible` (reported upstream: [herdr#962](https://github.com/ogulcancelik/herdr/issues/962))
   - Pane ID format is `w1:p1` (not `1-1`), default pane shell is PowerShell 5.1
   - Per-agent quirks: grok TUI scroll-out (use headless `-p`), gemini free-tier, codex trust dialog
 - **Copy-paste helper functions** — `agent_send` / `agent_read` / `agent_wait` / `agent_ask`
